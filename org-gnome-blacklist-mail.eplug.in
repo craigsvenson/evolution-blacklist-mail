@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<e-plugin-list>
+  <e-plugin type="shlib" location="@PLUGIN_FILE@" id="org.gnome.evolution.plugin.blacklistMail" name="Blacklist Mail">
+    <author name="craigsvenson"/>
+    <description>Flag messages as blacklisted from the right-click menu and move them to a Blacklisted folder, together with new messages from the same senders.</description>
+
+    <hook class="org.gnome.evolution.ui:1.0">
+      <ui-manager id="org.gnome.evolution.mail" callback="blacklist_mail_shell_view_init"/>
+      <ui-manager id="org.gnome.evolution.mail.browser" callback="blacklist_mail_browser_init"/>
+    </hook>
+
+    <hook class="org.gnome.evolution.mail.events:1.0">
+      <event id="folder.changed" target="folder" handle="blacklist_mail_folder_changed"/>
+    </hook>
+  </e-plugin>
+</e-plugin-list>
